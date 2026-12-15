@@ -1,2 +1,2 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
-for (const file of readdirSync('/input')) writeFileSync('/output/' + file.slice(0, -2) + 'out', readFileSync('/input/' + file, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, (line) => line.length + line[0]));
+for (const path of readdirSync('/input')) writeFileSync('/output/' + path.slice(0, -2) + 'out', readFileSync('/input/' + path, 'utf8').split('\n').slice(1).join('\n').replace(/(.)\1*/g, (line) => line.length + line[0]));
